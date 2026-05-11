@@ -27,11 +27,11 @@ app.add_middleware(
 # ─── CONEXIÓN A BASE DE DATOS ──────────────────────────
 def get_db():
     return pymysql.connect(
-        host="viaduct.proxy.rlwy.net",
-        user="root",
-        password="VEuiokenGqxmoMXKElGNNhPBXfuPhCru",
-        database="railway",
-        port=59630,
+        host=os.getenv("MYSQLHOST", "viaduct.proxy.rlwy.net"),
+        user=os.getenv("MYSQLUSER", "root"),
+        password=os.getenv("MYSQLPASSWORD", "VEuiokenGqxmoMXKElGNNhPBXfuPhCru"),
+        database=os.getenv("MYSQLDATABASE", "railway"),
+        port=int(os.getenv("MYSQLPORT", 59630)),
         cursorclass=pymysql.cursors.DictCursor
     )
 
